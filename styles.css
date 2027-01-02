@@ -1,0 +1,71 @@
+/* Colores y fuentes de la libreta */
+:root {
+  --hoja: #fdfbf4;
+  --tinta: #1f2f6b;
+  --margen: #d9666f;
+  --fondo: #c9ced6;
+  --anillo: #8f99a8;
+  --fuente-titulo: 'Kalam', cursive;
+  --fuente-texto: 'Nunito', sans-serif;
+}
+
+/* Fondo general y texto por defecto */
+body {
+  margin: 0;
+  padding: 16px;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+}
+
+/* Cada hoja: papel liso, centrado, sombra suave y alto de pantalla */
+section {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 800px;
+  min-height: calc(100vh - 32px);
+  margin: 0 auto 16px;
+  padding: 48px 48px 48px 88px;
+  background-color: var(--hoja);
+  border-radius: 4px;
+  box-shadow: 0 4px 18px rgba(31, 47, 107, 0.12);
+}
+
+/* Línea roja del margen */
+section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 56px;
+  width: 2px;
+  background-color: var(--margen);
+}
+
+/* Agujeros y alambre del anillado a la izquierda, hechos con degradados */
+section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -12px;
+  width: 60px;
+  background-image:
+    linear-gradient(to bottom, transparent 0 46px, var(--anillo) 46px 50px, transparent 50px 96px),
+    radial-gradient(circle at 36px 48px, var(--fondo) 0 7px, transparent 7px);
+  background-size: 36px 96px, 100% 96px;
+  background-position: left top, left top;
+  background-repeat: repeat-y;
+}
+
+/* Enlaces con el color del texto */
+a {
+  color: inherit;
+}
+
+/* Títulos en Kalam */
+section h1,
+section h2 {
+  margin-top: 0;
+  font-family: var(--fuente-titulo);
+}
